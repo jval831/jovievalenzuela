@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Build the static pages for jovievalenzuela.com.
+
+Everything the site serves lives in the repo root. Everything in tools/ is
+source material and is kept out of the deployment by .vercelignore.
+
+  python3 tools/build.py
+      Rebuild index.html, the team pages, resume.html and sitemap.xml.
+
+  python3 tools/build.py --pdf
+      Also print resume.pdf (the copy the site serves: no phone number).
+
+  python3 tools/build.py --pdf --send-phone "(555) 555-0100" \
+      --send-location "Town, State" --send-out "/path/Jovie Valenzuela Resume.pdf"
+      Also print the copy Jovie attaches to applications, with her phone number.
+      The phone number is passed on the command line so it never sits in the repo.
+
+Needs: Python 3, google-chrome (for --pdf), and the pip packages qrcode and pypdf.
+"""
+import argparse
+import datetime
+import html
+import json
+import pathlib
+import subprocess
+import urllib.parse
+
+TOOLS = pathlib.Path(__file__).resolve().parent
+ROOT = TOOLS.parent
+SITE = "https://jovievalenzuela.com"
+
+WEB_FONTS = (
+    '@font-face{font-family:"Inter";src:url("/fonts/inter-var.woff2") format("woff2");'
+    "font-weight:100 900;font-style:normal;font-display:swap}"
+)
+# Static cuts so Chrome embeds real TrueType fonts in the PDF (a variable font
+# gets embedded as Type 3 outlines, which some resume parsers read badly).
+PRINT_FONTS = "\n".join(
+    f'@font-face{{font-family:"{family}";src:url("fonts/{file}.ttf") format("truetype");font-weight:{weight};font-style:normal}}'
+    for family, file, weight in [
+        ("Inter", "Inter-Regular", 400),
+        ("Inter", "Inter-Medium", 500),
+        ("Inter", "Inter-SemiBold", 600),
+        ("Inter", "Inter-Bold", 700),
+        ("Inter Display", "InterDisplay-Bold", 700),
+        ("Inter Display", "InterDisplay-ExtraBold", 800),
+        ("Inter Display", "InterDisplay-Black", 900),
+    ]
+)
+
+
+def fill(template: str, values: dict) -> str:
+    for key, value in values.items():
+        template = template.replace("{{" + key + "}}", value)
+    if "{{" in template:
+        start = template.index("{{")
+        raise SystemExit(f"unfilled placeholder: {template[start:start + 40]!r}")
+    return template
+
+
+def build_site() -> list:
+    template = (TOOLS / "site.template.html").read_text()
+    teams = json.loads((TOOLS / "teams.json").read_text())
+    (ROOT / "index.html").write_text(
+        fill(
+            template,
+            {
+                "TITLE": "Jovie Valenzuela | Summer 2027 front office internship",
+                "CANONICAL": SITE + "/",
+                "ROBOTS": "index,follow",
+                "WHY_BLOCK": "",
+                "MAIL_SUBJECT": urllib.parse.quote("Summer 2027 internship"),
+            },
+        )
+    )
+    for team in teams:
+        subject = urllib.parse.quote(team["subject"])
+        why = (
+            '\n  <section class="why-sec wrap">\n'
+            '    <div class="why">\n'
+            f'      <h2>{html.escape(team["heading"])}</h2>\n'
+            f'      <p>{html.escape(team["why"])}</p>\n'
+            f'      <a class="btn btn-gold" href="mailto:joviearia@gmail.com?subject={subject}">Email me</a>\n'
+            "    </div>\n"
+            "  </section>\n"
+        )
+        (ROOT / f'{team["slug"]}.html').write_text(
+            fill(
+                template,
+                {
+                    "TITLE": f'Jovie Valenzuela for the {html.escape(team["team"])} | Summer 2027',
+                    "CANONICAL": f'{SITE}/{team["slug"]}',
+                    "ROBOTS": "noindex,follow",
+                    "WHY_BLOCK": why,
+                    "MAIL_SUBJECT": subject,
+                },
+            )
+        )
+    return [team["slug"] for team in teams]
+
+
+def qr_svg(url: str) -> str:
+    import qrcode
+
+    code = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M, border=0)
+    code.add_data(url)
+    code.make(fit=True)
+    matrix = code.get_matrix()
+    size = len(matrix)
+    path = "".join(
+        f"M{x},{y}h1v1h-1z" for y, row in enumerate(matrix) for x, dark in enumerate(row) if dark
+    )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" '
+        f'shape-rendering="crispEdges" aria-hidden="true"><path fill="#0E2340" d="{path}"/></svg>'
+    )
+
+
+def resume_html(fonts: str, phone: str, location: str) -> str:
+    template = (TOOLS / "resume.template.html").read_text()
+    phone_li = f"        <li>{html.escape(phone)}</li>\n" if phone else ""
+    return fill(
+        template,
+        {
+            "FONT_FACES": fonts,
+            "PHONE_LI": phone_li,
+            "LOCATION": html.escape(location),
+            "QR": qr_svg(SITE),
+        },
+    )
+
+
+def print_pdf(page: str, out: pathlib.Path) -> None:
+    from pypdf import PdfReader, PdfWriter
+
+    page = page.replace('<script defer src="/_vercel/insights/script.js"></script>', "")
+    source = TOOLS / ".print.html"
+    raw = TOOLS / ".print.pdf"
+    source.write_text(page)
+    try:
+        subprocess.run(
+            [
+                "google-chrome",
+                "--headless=new",
+                "--no-sandbox",
+                "--disable-gpu",
+                "--no-pdf-header-footer",
+                f"--print-to-pdf={raw}",
+                source.as_uri(),
+            ],
+            check=True,
+            capture_output=True,
+            timeout=120,
+        )
+        reader = PdfReader(str(raw))
+        if len(reader.pages) != 1:
+            raise SystemExit(f"resume printed on {len(reader.pages)} pages; it has to fit on one")
+        writer = PdfWriter(clone_from=reader)
+        writer.add_metadata(
+            {
+                "/Title": "Jovie Valenzuela Resume",
+                "/Author": "Jovie Valenzuela",
+                "/Subject": "Resume, summer 2027 front office internship",
+                "/Creator": "jovievalenzuela.com",
+            }
+        )
+        with open(out, "wb") as handle:
+            writer.write(handle)
+    finally:
+        source.unlink(missing_ok=True)
+        raw.unlink(missing_ok=True)
+
+
+def build_sitemap() -> None:
+    today = datetime.date.today().isoformat()
+    urls = [SITE + "/", SITE + "/resume", SITE + "/resume.pdf"]
+    body = "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls)
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n"
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pdf", action="store_true", help="print resume.pdf with headless Chrome")
+    parser.add_argument("--public-location", default="Poconos, Pennsylvania")
+    parser.add_argument("--send-phone", default="")
+    parser.add_argument("--send-location", default="")
+    parser.add_argument("--send-out", default="")
+    args = parser.parse_args()
+
+    slugs = build_site()
+    print("pages: index, " + ", ".join(slugs))
+
+    (ROOT / "resume.html").write_text(resume_html(WEB_FONTS, "", args.public_location))
+    print("resume.html")
+
+    if args.pdf:
+        print_pdf(resume_html(PRINT_FONTS, "", args.public_location), ROOT / "resume.pdf")
+        print("resume.pdf")
+        if args.send_out:
+            print_pdf(
+                resume_html(PRINT_FONTS, args.send_phone, args.send_location or args.public_location),
+                pathlib.Path(args.send_out),
+            )
+            print(args.send_out)
+
+    build_sitemap()
+    print("sitemap.xml")
+
+
+if __name__ == "__main__":
+    main()
