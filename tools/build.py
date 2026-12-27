@@ -84,6 +84,29 @@ def build_site() -> list:
             "    </div>\n"
             "  </section>\n"
         )
+        plan = team.get("plan")
+        if plan:
+            video = ""
+            if plan.get("video"):
+                video = (
+                    f'      <video controls playsinline preload="metadata" poster="/{html.escape(plan["poster"])}">'
+                    f'<source src="/{html.escape(plan["video"])}" type="video/mp4"></video>\n'
+                )
+            steps = "".join(
+                f"        <div><h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></div>\n"
+                for h, p in plan["steps"]
+            )
+            why += (
+                '  <section class="plan-sec wrap">\n'
+                '    <div class="plan">\n'
+                f'      <h2>{html.escape(plan["title"])}</h2>\n'
+                f'      <p class="plan-lede">{html.escape(plan["lede"])}</p>\n'
+                f"{video}"
+                f'      <div class="plan-steps">\n{steps}      </div>\n'
+                f'      <p class="plan-check">{html.escape(plan["check"])}</p>\n'
+                "    </div>\n"
+                "  </section>\n"
+            )
         (ROOT / f'{team["slug"]}.html').write_text(
             fill(
                 template,

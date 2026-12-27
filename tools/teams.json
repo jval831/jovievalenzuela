@@ -54,5 +54,39 @@
     "heading": "Why the Clippers",
     "why": "Brand Marketing at Intuit Dome. I have spent three years at youth camps and merchandise tables, plus a summer of game days with the Lehigh Valley IronPigs, right next to the fans every promotion is built for. I want to learn how the Clippers plan theme nights, giveaways and youth marketing in the arena that set a new standard for fan experience.",
     "subject": "Summer 2027 internship, LA Clippers Brand Marketing"
+  },
+  {
+    "slug": "mavericks",
+    "team": "Dallas Mavericks",
+    "heading": "Why the Mavericks",
+    "why": "Ticket sales is where a front office career starts, and Dallas is at the top of my list. I have spent three years getting softball families registered, checked in and coming back at sell-out camps. I want to learn how your team turns one group night into fans for life.",
+    "subject": "Summer 2027 internship, Dallas Mavericks Ticket Sales",
+    "plan": {
+      "title": "I already got to work: Softball Night at the Mavs",
+      "lede": "The Mavericks drew 19,265 fans a night through 40 home dates last season. You do not have an empty seat problem. So I built one group night that brings in families who have never bought from you, and a plan to sell it.",
+      "steps": [
+        [
+          "Who",
+          "Select and travel softball clubs across Dallas-Fort Worth. A club travels as a unit: players, parents and siblings. One yes from a club director is a block of seats, not a pair."
+        ],
+        [
+          "The night",
+          "One weeknight game, sold as Softball Night. Each club gets block seating and one of your existing group experiences, like Postgame Free Throws or the Hype Tunnel."
+        ],
+        [
+          "How I would sell it",
+          "A call list of club directors and league presidents. A one page flyer coaches can text to parents. A deposit deadline. Then follow up until every block is paid."
+        ],
+        [
+          "The goal",
+          "Ten clubs and 500 tickets for one night, with every buyer's contact handed to your team for the next offer."
+        ],
+        [
+          "Why me",
+          "I run registration for sell-out national softball camps with 100+ families each. Softball parents buy as a team, through the coach, by a deadline. I have handled that for three years."
+        ]
+      ],
+      "check": "This is an outside view built on public numbers. With your data I would check which nights have group inventory, what a first time group buyer is worth, and which experiences sell best. Attendance figure: NBA attendance report through April 5, 2026."
+    }
   }
 ]
