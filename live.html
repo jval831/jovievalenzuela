@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Break Live | College Live At Bats at The Hitter's Edge</title>
+<meta name="description" content="Live at bats for college softball players home on break. Five dates in January 2027, 1 to 3 PM, at The Hitter's Edge in Whitehall, PA. Run by Jovie Valenzuela.">
+<link rel="canonical" href="https://jovievalenzuela.com/live">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0E2340">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta property="og:title" content="Winter Break Live: College Live At Bats">
+<meta property="og:description" content="Real pitchers. Real catchers. Real at bats. Five dates in January, 1 to 3 PM, at The Hitter's Edge.">
+<meta property="og:image" content="https://jovievalenzuela.com/at-bat.jpg">
+<meta property="og:url" content="https://jovievalenzuela.com/live">
+<meta property="og:type" content="website">
+<link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:"Inter";src:url("/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  :root{
+    --navy:#0E2340; --navy-2:#163257; --gold:#F5B82E; --white:#FFFFFF;
+    --ink:#101722; --body:#2A3442; --slate:#52607A; --mist:#EEF2F7; --line:#D5DCE6; --on-navy:#C9D3E2;
+    --pad:clamp(20px,4vw,40px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+  .wrap{width:min(1040px,100% - 2*var(--pad));margin-inline:auto}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;border:2px solid var(--navy);transition:background-color .15s,border-color .15s}
+  .btn-gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+  .btn-gold:hover{background:#FFC74A;border-color:#FFC74A}
+  .btn-line{color:var(--white);border-color:rgba(255,255,255,.45)}
+  .btn-line:hover{background:rgba(255,255,255,.08)}
+  .btn-primary{background:var(--navy);color:var(--white)}
+  .btn-primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
+  .btn-small{padding:9px 16px;font-size:14px}
+
+  .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar-in{display:flex;align-items:center;height:58px}
+  .mark{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:18px;margin-right:auto}
+
+  .hero{background:var(--navy);color:var(--white)}
+  .hero-in{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(36px,6vw,72px)}
+  .kicker{color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+  .hero h1{margin-top:10px;font-size:clamp(48px,9vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:900}
+  .hero h1 span{display:block}
+  .sub{margin-top:18px;font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.35}
+  .lede{margin-top:10px;color:var(--on-navy);max-width:44ch}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .hero img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+  @media (max-width:760px){
+    .hero-in{grid-template-columns:1fr}
+    .hero figure{max-width:320px}
+    .cta .btn{flex:1 1 100%}
+  }
+
+  .sec{padding-block:clamp(36px,5vw,64px)}
+  .sec h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;font-weight:800;line-height:1.1;color:var(--navy)}
+  .sec .intro{margin-top:10px;color:var(--slate);max-width:60ch}
+
+  .dates{list-style:none;margin-top:26px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .dates li{background:var(--mist);border-radius:10px;padding:16px 10px;text-align:center}
+  .dates b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:700}
+  .dates span{display:block;margin-top:2px;font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em;color:var(--navy)}
+  @media (max-width:640px){.dates{grid-template-columns:repeat(3,1fr)}}
+  .where{margin-top:18px;color:var(--body)}
+  .where b{color:var(--ink)}
+
+  .prices{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{border:2px solid var(--navy);border-radius:12px;padding:clamp(20px,3vw,30px)}
+  .card.best{background:var(--navy);color:var(--white)}
+  .card h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--slate)}
+  .card.best h3{color:var(--gold)}
+  .card dl{margin-top:8px}
+  .card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .card.best dl div{border-color:rgba(255,255,255,.18)}
+  .card dl div:last-child{border-bottom:0}
+  .card dt{font-weight:600}
+  .card dd{font-weight:900;font-size:24px;letter-spacing:-.02em;white-space:nowrap}
+  .card p{margin-top:10px;font-size:15px;color:var(--slate)}
+  .card.best p{color:var(--on-navy)}
+  @media (max-width:700px){.prices{grid-template-columns:1fr}}
+
+  .incl{margin-top:18px;background:var(--gold);color:var(--navy);border-radius:12px;padding:18px clamp(18px,3vw,28px);font-weight:800;font-size:clamp(18px,2.2vw,22px);letter-spacing:-.01em}
+  .incl span{display:block;font-weight:500;font-size:16px;margin-top:2px}
+
+  .steps{margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px}
+  .steps h3{font-size:18px;font-weight:700}
+  .steps p{margin-top:4px;color:var(--body)}
+
+  .close{background:var(--navy);color:var(--white);padding-block:clamp(44px,6vw,72px) 32px}
+  .close h2{font-size:clamp(30px,5vw,54px);letter-spacing:-.04em;font-weight:900;line-height:1.04;max-width:18ch}
+  .close p{margin-top:14px;color:var(--on-navy);max-width:52ch}
+  .close small{display:block;margin-top:40px;color:var(--on-navy);font-size:14px}
+  .close small a{color:var(--white)}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="/">Jovie Valenzuela</a>
+    <a class="btn btn-primary btn-small" data-signup href="#signup">Reserve a spot</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="kicker">College softball · January 2027</p>
+        <h1><span>Winter</span> <span>Break Live</span></h1>
+        <p class="sub">College live at bats at The Hitter's Edge.</p>
+        <p class="lede">Real pitchers. Real catchers. Real at bats. Five afternoons for college softball players home on break who want game speed reps before the season.</p>
+        <div class="cta">
+          <a class="btn btn-gold" data-signup href="#signup">Reserve my spot</a>
+          <a class="btn btn-line" href="#pricing">See pricing</a>
+        </div>
+      </div>
+      <figure>
+        <img src="/at-bat.jpg" alt="Jovie Valenzuela at the plate in a batting helmet" width="640" height="800" fetchpriority="high">
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="dates">
+    <h2>Five dates. 1 to 3 PM.</h2>
+    <p class="intro">Come to one or come to all five.</p>
+    <ul class="dates">
+      <li><b>Mon</b><span>Jan 4</span></li>
+      <li><b>Wed</b><span>Jan 6</span></li>
+      <li><b>Sun</b><span>Jan 10</span></li>
+      <li><b>Mon</b><span>Jan 11</span></li>
+      <li><b>Wed</b><span>Jan 13</span></li>
+    </ul>
+    <p class="where"><b>The Hitter's Edge</b>, 3679 Eberhart Road, Whitehall, PA 18052</p>
+  </section>
+
+  <section class="sec wrap" id="pricing" style="padding-top:0">
+    <h2>Pricing</h2>
+    <p class="intro">Priced by position. Pitchers and catchers who want to hit add $5.</p>
+    <div class="prices">
+      <div class="card">
+        <h3>Per session</h3>
+        <dl>
+          <div><dt>Hitter</dt><dd>$30</dd></div>
+          <div><dt>Pitcher</dt><dd>$15</dd></div>
+          <div><dt>Catcher</dt><dd>$15</dd></div>
+          <div><dt>Pitcher or catcher who also hits</dt><dd>$20</dd></div>
+        </dl>
+      </div>
+      <div class="card best">
+        <h3>All 5 sessions</h3>
+        <dl>
+          <div><dt>Hitter</dt><dd>$140</dd></div>
+          <div><dt>Pitcher or catcher</dt><dd>$70</dd></div>
+          <div><dt>Pitcher or catcher who also hits</dt><dd>$90</dd></div>
+        </dl>
+        <p>Lock in your spot on every date and save.</p>
+      </div>
+    </div>
+    <p class="incl">Included: unlimited hitting in the automated batting cages.<span>Get your live at bats, then keep swinging.</span></p>
+  </section>
+
+  <section class="sec wrap" style="padding-top:0">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>Pick your position</h3><p>Sign up as a hitter, pitcher or catcher. Spots are limited by position so everyone gets real reps.</p></div>
+      <div><h3>Pay when you sign up</h3><p>Registration and payment are handled online through The Hitter's Edge. No paying at the door.</p></div>
+      <div><h3>Show up ready</h3><p>Bring your own bat, helmet and gear. Check in at the front desk when you arrive.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="close" id="signup">
+  <div class="wrap">
+    <h2 data-signup-title>Sign ups open this week.</h2>
+    <p data-signup-text>Online registration is going live in the next few days. Want a spot held now? Email me your name, college and position and I will save it for you.</p>
+    <div class="cta">
+      <a class="btn btn-gold" data-signup-main href="mailto:joviearia@gmail.com?subject=Winter%20Break%20Live%3A%20hold%20my%20spot&body=Name%3A%0ACollege%3A%0APosition%20(hitter%2C%20pitcher%20or%20catcher)%3A%0ADates%3A">Email Jovie to hold a spot</a>
+    </div>
+    <small>Run by Jovie Valenzuela at The Hitter's Edge. Questions: <a href="mailto:joviearia@gmail.com?subject=Winter%20Break%20Live">joviearia@gmail.com</a></small>
+  </div>
+</footer>
+
+<script>
+  // Paste the registration link between the quotes when sign ups go live.
+  var SIGNUP_URL = "";
+  if (SIGNUP_URL) {
+    document.querySelectorAll("[data-signup]").forEach(function (a) { a.href = SIGNUP_URL; });
+    var main = document.querySelector("[data-signup-main]");
+    main.href = SIGNUP_URL;
+    main.textContent = "Reserve my spot";
+    document.querySelector("[data-signup-title]").textContent = "Spots are limited by position.";
+    document.querySelector("[data-signup-text]").textContent = "Pick your dates, pick your position and pay online. It takes about two minutes.";
+  }
+</script>
+</body>
+</html>
