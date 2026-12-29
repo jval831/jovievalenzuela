@@ -71,7 +71,7 @@
         ],
         [
           "The night",
-          "One weeknight game, sold as Softball Night. Each club gets block seating and one of your existing group experiences, like Postgame Free Throws or the Hype Tunnel. I would ask Jocelyn Alo, the NCAA career home run leader, whose camps I have worked, to be part of it."
+          "One weeknight game, sold as Softball Night. Each club gets block seating and one of your existing group experiences, like Postgame Free Throws or the Hype Tunnel. I would ask Jocelyn Alo, the NCAA career home run leader, whose camps I have worked, to be part of it. It also fits Girls Empowered by Mavericks, the program you already run for girls across North Texas."
         ],
         [
           "How I would sell it",
@@ -95,7 +95,13 @@
       "poster": "mavericks-softball-night.jpg",
       "score": "1 club in: 12 teams. 9 clubs to go.",
       "cta": "Email Jovie about Softball Night",
-      "cta_subject": "Softball Night at the Mavs"
+      "cta_subject": "Softball Night at the Mavs",
+      "share": {
+        "title": "Softball Night at the Mavs: a 53 second pitch from Jovie Valenzuela",
+        "description": "I applied for a Mavericks internship, then got to work. One weeknight game, ten clubs, 500 tickets. My first club is already in.",
+        "image": "mavericks-og.jpg",
+        "alt": "Jovie Valenzuela outside an arena. Softball Night at the Mavs: watch my 53 second pitch."
+      }
     }
   }
 ]

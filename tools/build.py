@@ -58,6 +58,14 @@ def fill(template: str, values: dict) -> str:
     return template
 
 
+OG_DEFAULTS = {
+    "OG_TITLE": "Jovie Valenzuela: Game day is my home field.",
+    "OG_DESC": "Sport Management major and Division II catcher. Three years running sell-out national softball camps, plus game days with the Lehigh Valley IronPigs. Seeking a summer 2027 front office internship.",
+    "OG_IMAGE": SITE + "/og.jpg",
+    "OG_ALT": "Jovie Valenzuela. Game day is my home field.",
+}
+
+
 def build_site() -> list:
     template = (TOOLS / "site.template.html").read_text()
     teams = json.loads((TOOLS / "teams.json").read_text())
@@ -71,6 +79,7 @@ def build_site() -> list:
                 "TOP_BLOCK": "",
                 "WHY_BLOCK": "",
                 "MAIL_SUBJECT": urllib.parse.quote("Summer 2027 internship"),
+                **OG_DEFAULTS,
             },
         )
     )
@@ -86,8 +95,17 @@ def build_site() -> list:
             "  </section>\n"
         )
         top = ""
+        og = dict(OG_DEFAULTS)
         plan = team.get("plan")
         if plan:
+            share = plan.get("share")
+            if share:
+                og = {
+                    "OG_TITLE": html.escape(share["title"]),
+                    "OG_DESC": html.escape(share["description"]),
+                    "OG_IMAGE": f'{SITE}/{html.escape(share["image"])}',
+                    "OG_ALT": html.escape(share["alt"]),
+                }
             video = ""
             if plan.get("video"):
                 video = (
@@ -132,6 +150,7 @@ def build_site() -> list:
                     "TOP_BLOCK": top,
                     "WHY_BLOCK": why,
                     "MAIL_SUBJECT": subject,
+                    **og,
                 },
             )
         )
