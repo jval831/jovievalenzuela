@@ -68,6 +68,7 @@ def build_site() -> list:
                 "TITLE": "Jovie Valenzuela | Summer 2027 front office internship",
                 "CANONICAL": SITE + "/",
                 "ROBOTS": "index,follow",
+                "TOP_BLOCK": "",
                 "WHY_BLOCK": "",
                 "MAIL_SUBJECT": urllib.parse.quote("Summer 2027 internship"),
             },
@@ -84,6 +85,7 @@ def build_site() -> list:
             "    </div>\n"
             "  </section>\n"
         )
+        top = ""
         plan = team.get("plan")
         if plan:
             video = ""
@@ -96,12 +98,25 @@ def build_site() -> list:
                 f"        <div><h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></div>\n"
                 for h, p in plan["steps"]
             )
-            why += (
-                '  <section class="plan-sec wrap">\n'
+            cta = ""
+            if plan.get("cta"):
+                cta_subject = urllib.parse.quote(plan.get("cta_subject", team["subject"]))
+                cta = f'      <a class="btn btn-gold" href="mailto:joviearia@gmail.com?subject={cta_subject}">{html.escape(plan["cta"])}</a>\n'
+            score = ""
+            if plan.get("score"):
+                score = f'      <p class="plan-score">{html.escape(plan["score"])}</p>\n'
+            top = (
+                '  <section class="plan-sec plan-top wrap">\n'
                 '    <div class="plan">\n'
                 f'      <h2>{html.escape(plan["title"])}</h2>\n'
-                f'      <p class="plan-lede">{html.escape(plan["lede"])}</p>\n'
+                '      <div class="plan-head">\n'
                 f"{video}"
+                '      <div class="plan-side">\n'
+                f"{score}"
+                f"{cta}"
+                f'      <p class="plan-lede">{html.escape(plan["lede"])}</p>\n'
+                "      </div>\n"
+                "      </div>\n"
                 f'      <div class="plan-steps">\n{steps}      </div>\n'
                 f'      <p class="plan-check">{html.escape(plan["check"])}</p>\n'
                 "    </div>\n"
@@ -114,6 +129,7 @@ def build_site() -> list:
                     "TITLE": f'Jovie Valenzuela for the {html.escape(team["team"])} | Summer 2027',
                     "CANONICAL": f'{SITE}/{team["slug"]}',
                     "ROBOTS": "noindex,follow",
+                    "TOP_BLOCK": top,
                     "WHY_BLOCK": why,
                     "MAIL_SUBJECT": subject,
                 },

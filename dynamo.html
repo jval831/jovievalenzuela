@@ -103,6 +103,11 @@
   .plan h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
   .plan-lede{margin-top:12px;max-width:62ch;font-size:clamp(17px,1.5vw,19px);line-height:1.55}
   .plan video{display:block;margin-top:22px;width:100%;max-width:360px;border-radius:12px;background:#000}
+  .plan-top{padding-top:clamp(16px,3vw,32px);padding-bottom:0}
+  @media (min-width:760px){.plan-head{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center}.plan-head .plan-score{margin-top:0}}
+  .plan-score{margin-top:16px;font-weight:700;font-size:17px}
+  .plan .btn{margin-top:14px}
+  .plan .btn+.plan-lede{margin-top:22px}
   .plan-steps{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}
   .plan-steps h3{font-size:17px;font-weight:700}
   .plan-steps p{margin-top:4px;line-height:1.55}
