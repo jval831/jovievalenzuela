@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0E2340">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon.png">
-<meta property="og:title" content="Jovie Valenzuela: Game day is my home field.">
+<meta property="og:title" content="Jovie Valenzuela for the San Diego Padres">
 <meta property="og:description" content="Sport Management major and Division II catcher. Three years running sell-out national softball camps, plus game days with the Lehigh Valley IronPigs. Seeking a summer 2027 front office internship.">
 <meta property="og:image" content="https://jovievalenzuela.com/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/jovie-portrait.jpg" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jovie Valenzuela","url":"https://jovievalenzuela.com","image":"https://jovievalenzuela.com/jovie-portrait.jpg","email":"mailto:joviearia@gmail.com","jobTitle":"Sport Management student and NCAA Division II softball catcher","description":"Sport Management major and Division II catcher seeking a summer 2027 front office internship in game day operations, fan experience, marketing, or partnerships.","alumniOf":{"@type":"CollegeOrUniversity","name":"Commonwealth University of Pennsylvania, Bloomsburg"},"affiliation":[{"@type":"Organization","name":"Lehigh Valley IronPigs"},{"@type":"Organization","name":"Jen Schro Catching"},{"@type":"Organization","name":"Legacy Creators"},{"@type":"Organization","name":"7 Deadly Spins"}],"knowsAbout":["Game day operations","Event operations","Fan experience","Sports marketing","Corporate partnerships","Merchandise management"],"sameAs":["https://www.linkedin.com/in/jovie-valenzuela-a6b986391"]}
+{"@context":"https://schema.org","@type":"Person","name":"Jovie Valenzuela","url":"https://jovievalenzuela.com","image":"https://jovievalenzuela.com/jovie-portrait.jpg","email":"mailto:joviearia@gmail.com","jobTitle":"Sport Management student and NCAA Division II softball catcher","description":"Sport Management major and Division II catcher seeking a summer 2027 front office internship in game day operations, fan experience, marketing, or partnerships.","affiliation":[{"@type":"CollegeOrUniversity","name":"Commonwealth University of Pennsylvania, Bloomsburg"},{"@type":"Organization","name":"Lehigh Valley IronPigs"},{"@type":"Organization","name":"Jen Schro Catching"},{"@type":"Organization","name":"Legacy Creators"},{"@type":"Organization","name":"7 Deadly Spins"}],"knowsAbout":["Game day operations","Event operations","Fan experience","Sports marketing","Corporate partnerships","Merchandise management"],"sameAs":["https://www.linkedin.com/in/jovie-valenzuela-a6b986391"]}
 </script>
 <style>
   @font-face{font-family:"Inter";src:url("/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -43,7 +43,7 @@
   .skip:focus{left:12px;top:12px;z-index:30;background:var(--white);padding:10px 14px;border-radius:6px}
 
   /* buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;border:2px solid var(--navy);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.2;text-align:center;text-decoration:none;border:2px solid var(--navy);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
   .btn-primary{background:var(--navy);color:var(--white)}
   .btn-primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
   .btn-ghost{color:var(--navy);background:transparent}
@@ -65,11 +65,11 @@
 
   /* hero */
   .hero{display:grid;grid-template-columns:1.12fr .88fr;column-gap:clamp(32px,5vw,72px);padding-block:clamp(28px,5vw,60px) clamp(36px,5vw,64px)}
-  .hero h1{grid-column:1;grid-row:1;align-self:end}
+  .hero .headline{grid-column:1;grid-row:1;align-self:end}
   .hero-copy{grid-column:1;grid-row:2;align-self:start}
   .duo{grid-column:2;grid-row:1 / span 2;align-self:center}
-  .hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.94;letter-spacing:-.045em;font-weight:900;color:var(--navy)}
-  .hero h1 span{display:block}
+  .hero .headline{font-size:clamp(46px,7.4vw,104px);line-height:.94;letter-spacing:-.045em;font-weight:900;color:var(--navy)}
+  .hero .headline span{display:block}
   .lede{margin-top:26px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--body);max-width:42ch}
   .ask{margin-top:14px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--slate);max-width:42ch}
   .ask strong{color:var(--ink);font-weight:650}
@@ -80,7 +80,7 @@
   .duo figcaption{margin-top:12px;font-size:14px;color:var(--slate)}
   @media (max-width:860px){
     .hero{grid-template-columns:1fr;padding-top:26px}
-    .hero h1,.hero-copy,.duo{grid-column:1}
+    .hero .headline,.hero-copy,.duo{grid-column:1}
     .duo{grid-row:2;margin-top:24px;max-width:520px}
     .hero-copy{grid-row:3}
     .lede{margin-top:22px}
@@ -100,16 +100,17 @@
   .why .btn{margin-top:22px}
   .plan-sec{padding-bottom:clamp(20px,3vw,32px)}
   .plan{border:2px solid var(--navy);border-radius:12px;padding:clamp(22px,4vw,44px)}
-  .plan h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+  .plan-title{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
   .plan-lede{margin-top:12px;max-width:62ch;font-size:clamp(17px,1.5vw,19px);line-height:1.55}
   .plan video{display:block;margin-top:22px;width:100%;max-width:360px;border-radius:12px;background:#000}
+  video::cue{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.35;color:#fff;background:rgba(14,35,64,.85)}
   .plan-top{padding-top:clamp(16px,3vw,32px);padding-bottom:0}
   @media (min-width:760px){.plan-head{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center}.plan-head .plan-score{margin-top:0}}
   .plan-score{margin-top:16px;font-weight:700;font-size:17px}
-  .plan .btn{margin-top:14px}
+  .plan .btn{margin-top:14px;white-space:normal}
   .plan .btn+.plan-lede{margin-top:22px}
   .plan-steps{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}
-  .plan-steps h3{font-size:17px;font-weight:700}
+  .plan-steps .step-h{font-size:17px;font-weight:700;letter-spacing:0;line-height:1.55}
   .plan-steps p{margin-top:4px;line-height:1.55}
   .plan-check{margin-top:24px;padding-top:16px;border-top:1px solid rgba(0,0,0,.15);font-size:15px;line-height:1.5;max-width:70ch}
 
@@ -180,6 +181,7 @@
   @media (max-width:860px){.facts{grid-template-columns:1fr 1fr;gap:22px}}
   @media (max-width:520px){.close .cta .btn{flex:1 1 100%}}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -200,7 +202,7 @@
 
 <main id="main">
   <section class="hero wrap">
-    <h1><span>Game day</span> <span>is my</span> <span>home field.</span></h1>
+    <h1 class="headline"><span>Game day</span> <span>is my</span> <span>home field.</span></h1>
     <div class="hero-copy">
       <p class="lede">I'm Jovie, a Sport Management major and catcher at Bloomsburg. I've spent three years running registration and merchandise at sell-out national softball camps, and last summer I worked game days for the Lehigh Valley IronPigs.</p>
       <p class="ask"><strong>I'm looking for a summer 2027 front office internship</strong> in game day operations, fan experience, marketing, or partnerships. Any sport, any city.</p>
@@ -330,9 +332,9 @@
     <p class="intro">Athletes who have headlined the camps and events I staff.</p>
     <ul class="roster">
       <li><b>Jocelyn Alo</b><span>NCAA career home run leader</span></li>
-      <li><b>Jordy Bahl</b><span>Two-time NFCA National Player of the Year</span></li>
       <li><b>Jayda Coleman</b><span>Four-time national champion, Oklahoma</span></li>
       <li><b>Megan Faraimo</b><span>Three-time All-American and national champion, UCLA</span></li>
+      <li><b>Jordy Frahm (Bahl)</b><span>2026 USA Softball Collegiate Player of the Year</span></li>
       <li><b>Kinzie Hansen</b><span>Four-time national champion catcher, Oklahoma</span></li>
       <li><b>Jen Schroeder</b><span>Former UCLA catcher, founder of Jen Schro Catching</span></li>
     </ul>
@@ -392,5 +394,24 @@
     <small>Jovie Valenzuela, number 34. Poconos, Pennsylvania.</small>
   </div>
 </footer>
+<script>
+(function(){
+  function t(n,d){try{window.va('event',d?{name:n,data:d}:{name:n})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0){var l=(a.textContent||'').replace(/\s+/g,' ').trim();t('Email click',{label:l.indexOf('@')>-1?'Email address button':l.slice(0,60)})}
+    else if(h.indexOf('/resume.pdf')===0)t('Resume download');
+    else if(h==='/resume')t('Resume opened');
+    else if(h.indexOf('linkedin.com')>-1)t('LinkedIn click');
+    else if(a.hasAttribute('data-signup')||a.hasAttribute('data-signup-main'))t('Sign up click');
+  });
+  [].forEach.call(document.querySelectorAll('video'),function(v){
+    var s=v.querySelector('source'),id=((s&&s.getAttribute('src'))||'video').replace(/^\//,'').replace(/\.mp4$/,''),on=false;
+    v.addEventListener('play',function(){if(!on){on=true;t('Video play',{video:id})}});
+    v.addEventListener('ended',function(){t('Video finished',{video:id})});
+  });
+})();
+</script>
 </body>
 </html>

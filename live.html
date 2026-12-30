@@ -12,9 +12,13 @@
 <link rel="apple-touch-icon" href="/favicon.png">
 <meta property="og:title" content="Winter Break Live: College Live At Bats">
 <meta property="og:description" content="Real pitchers. Real catchers. Real at bats. Five dates in January, 1 to 3 PM, at The Hitter's Edge.">
-<meta property="og:image" content="https://jovievalenzuela.com/at-bat.jpg">
+<meta property="og:image" content="https://jovievalenzuela.com/live-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Winter Break Live. College live at bats, January 4, 6, 10, 11 and 13, 1 to 3 PM at The Hitter's Edge. Run by Jovie Valenzuela.">
 <meta property="og:url" content="https://jovievalenzuela.com/live">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:"Inter";src:url("/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -31,6 +35,8 @@
   a{color:inherit}
   a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
   .wrap{width:min(1040px,100% - 2*var(--pad));margin-inline:auto}
+  .skip{position:absolute;left:-9999px;top:0}
+  .skip:focus{left:12px;top:12px;z-index:30;background:var(--white);padding:10px 14px;border-radius:6px}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border-radius:999px;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;border:2px solid var(--navy);transition:background-color .15s,border-color .15s}
   .btn-gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
@@ -69,6 +75,9 @@
   .dates b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:700}
   .dates span{display:block;margin-top:2px;font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em;color:var(--navy)}
   @media (max-width:640px){.dates{grid-template-columns:repeat(3,1fr)}}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .dates li.past{opacity:.45}
+  .dates li.past span{text-decoration:line-through;text-decoration-thickness:2px}
   .where{margin-top:18px;color:var(--body)}
   .where b{color:var(--ink)}
 
@@ -100,9 +109,13 @@
   .close small{display:block;margin-top:40px;color:var(--on-navy);font-size:14px}
   .close small a{color:var(--white)}
 </style>
+<!-- analytics:start -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<!-- analytics:end -->
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="wrap bar-in">
     <a class="mark" href="/">Jovie Valenzuela</a>
@@ -110,7 +123,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap hero-in">
       <div>
@@ -133,11 +146,11 @@
     <h2>Five dates. 1 to 3 PM.</h2>
     <p class="intro">Come to one or come to all five.</p>
     <ul class="dates">
-      <li><b>Mon</b><span>Jan 4</span></li>
-      <li><b>Wed</b><span>Jan 6</span></li>
-      <li><b>Sun</b><span>Jan 10</span></li>
-      <li><b>Mon</b><span>Jan 11</span></li>
-      <li><b>Wed</b><span>Jan 13</span></li>
+      <li data-date="2027-01-04"><b>Mon</b><span>Jan 4</span></li>
+      <li data-date="2027-01-06"><b>Wed</b><span>Jan 6</span></li>
+      <li data-date="2027-01-10"><b>Sun</b><span>Jan 10</span></li>
+      <li data-date="2027-01-11"><b>Mon</b><span>Jan 11</span></li>
+      <li data-date="2027-01-13"><b>Wed</b><span>Jan 13</span></li>
     </ul>
     <p class="where"><b>The Hitter's Edge</b>, 3679 Eberhart Road, Whitehall, PA 18052</p>
   </section>
@@ -180,8 +193,8 @@
 
 <footer class="close" id="signup">
   <div class="wrap">
-    <h2 data-signup-title>Sign ups open this week.</h2>
-    <p data-signup-text>Online registration is going live in the next few days. Want a spot held now? Email me your name, college and position and I will save it for you.</p>
+    <h2 data-signup-title>Hold your spot now.</h2>
+    <p data-signup-text>Email me your name, college, position and the dates you want. I will hold your spot and send you the payment link from The Hitter's Edge.</p>
     <div class="cta">
       <a class="btn btn-gold" data-signup-main href="mailto:joviearia@gmail.com?subject=Winter%20Break%20Live%3A%20hold%20my%20spot&body=Name%3A%0ACollege%3A%0APosition%20(hitter%2C%20pitcher%20or%20catcher)%3A%0ADates%3A">Email Jovie to hold a spot</a>
     </div>
@@ -192,14 +205,53 @@
 <script>
   // Paste the registration link between the quotes when sign ups go live.
   var SIGNUP_URL = "";
+  var title = document.querySelector("[data-signup-title]");
+  var text = document.querySelector("[data-signup-text]");
+  var main = document.querySelector("[data-signup-main]");
   if (SIGNUP_URL) {
     document.querySelectorAll("[data-signup]").forEach(function (a) { a.href = SIGNUP_URL; });
-    var main = document.querySelector("[data-signup-main]");
     main.href = SIGNUP_URL;
     main.textContent = "Reserve my spot";
-    document.querySelector("[data-signup-title]").textContent = "Spots are limited by position.";
-    document.querySelector("[data-signup-text]").textContent = "Pick your dates, pick your position and pay online. It takes about two minutes.";
+    title.textContent = "Spots are limited by position.";
+    text.textContent = "Pick your dates, pick your position and pay online. It takes about two minutes.";
   }
+  // Dim sessions that are over, using Eastern time, so the page never looks stale.
+  try {
+    var today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    var days = document.querySelectorAll(".dates li[data-date]"), left = 0;
+    days.forEach(function (li) {
+      if (li.getAttribute("data-date") < today) { li.classList.add("past"); var done = document.createElement("i"); done.className = "vh"; done.textContent = " (finished)"; li.appendChild(done); }
+      else left++;
+    });
+    if (days.length && left === 0) {
+      title.textContent = "This series has wrapped.";
+      text.textContent = "Thank you to every player who came out. Email me if you want to hear about the next one.";
+      main.href = "mailto:joviearia@gmail.com?subject=Next%20live%20at%20bats%20series";
+      main.textContent = "Email Jovie about the next series";
+      document.querySelectorAll("[data-signup]").forEach(function (a) { a.textContent = "Next series"; a.href = "#signup"; });
+    }
+  } catch (e) {}
 </script>
+<!-- tracking:start -->
+<script>
+(function(){
+  function t(n,d){try{window.va('event',d?{name:n,data:d}:{name:n})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0){var l=(a.textContent||'').replace(/\s+/g,' ').trim();t('Email click',{label:l.indexOf('@')>-1?'Email address button':l.slice(0,60)})}
+    else if(h.indexOf('/resume.pdf')===0)t('Resume download');
+    else if(h==='/resume')t('Resume opened');
+    else if(h.indexOf('linkedin.com')>-1)t('LinkedIn click');
+    else if(a.hasAttribute('data-signup')||a.hasAttribute('data-signup-main'))t('Sign up click');
+  });
+  [].forEach.call(document.querySelectorAll('video'),function(v){
+    var s=v.querySelector('source'),id=((s&&s.getAttribute('src'))||'video').replace(/^\//,'').replace(/\.mp4$/,''),on=false;
+    v.addEventListener('play',function(){if(!on){on=true;t('Video play',{video:id})}});
+    v.addEventListener('ended',function(){t('Video finished',{video:id})});
+  });
+})();
+</script>
+<!-- tracking:end -->
 </body>
 </html>

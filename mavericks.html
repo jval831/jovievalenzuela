@@ -22,7 +22,7 @@
 <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/jovie-portrait.jpg" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jovie Valenzuela","url":"https://jovievalenzuela.com","image":"https://jovievalenzuela.com/jovie-portrait.jpg","email":"mailto:joviearia@gmail.com","jobTitle":"Sport Management student and NCAA Division II softball catcher","description":"Sport Management major and Division II catcher seeking a summer 2027 front office internship in game day operations, fan experience, marketing, or partnerships.","alumniOf":{"@type":"CollegeOrUniversity","name":"Commonwealth University of Pennsylvania, Bloomsburg"},"affiliation":[{"@type":"Organization","name":"Lehigh Valley IronPigs"},{"@type":"Organization","name":"Jen Schro Catching"},{"@type":"Organization","name":"Legacy Creators"},{"@type":"Organization","name":"7 Deadly Spins"}],"knowsAbout":["Game day operations","Event operations","Fan experience","Sports marketing","Corporate partnerships","Merchandise management"],"sameAs":["https://www.linkedin.com/in/jovie-valenzuela-a6b986391"]}
+{"@context":"https://schema.org","@type":"Person","name":"Jovie Valenzuela","url":"https://jovievalenzuela.com","image":"https://jovievalenzuela.com/jovie-portrait.jpg","email":"mailto:joviearia@gmail.com","jobTitle":"Sport Management student and NCAA Division II softball catcher","description":"Sport Management major and Division II catcher seeking a summer 2027 front office internship in game day operations, fan experience, marketing, or partnerships.","affiliation":[{"@type":"CollegeOrUniversity","name":"Commonwealth University of Pennsylvania, Bloomsburg"},{"@type":"Organization","name":"Lehigh Valley IronPigs"},{"@type":"Organization","name":"Jen Schro Catching"},{"@type":"Organization","name":"Legacy Creators"},{"@type":"Organization","name":"7 Deadly Spins"}],"knowsAbout":["Game day operations","Event operations","Fan experience","Sports marketing","Corporate partnerships","Merchandise management"],"sameAs":["https://www.linkedin.com/in/jovie-valenzuela-a6b986391"]}
 </script>
 <style>
   @font-face{font-family:"Inter";src:url("/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -43,7 +43,7 @@
   .skip:focus{left:12px;top:12px;z-index:30;background:var(--white);padding:10px 14px;border-radius:6px}
 
   /* buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.2;text-decoration:none;border:2px solid var(--navy);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+  .btn{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:14px 22px;border-radius:999px;font-weight:600;font-size:16px;line-height:1.2;text-align:center;text-decoration:none;border:2px solid var(--navy);white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
   .btn-primary{background:var(--navy);color:var(--white)}
   .btn-primary:hover{background:var(--navy-2);border-color:var(--navy-2)}
   .btn-ghost{color:var(--navy);background:transparent}
@@ -65,11 +65,11 @@
 
   /* hero */
   .hero{display:grid;grid-template-columns:1.12fr .88fr;column-gap:clamp(32px,5vw,72px);padding-block:clamp(28px,5vw,60px) clamp(36px,5vw,64px)}
-  .hero h1{grid-column:1;grid-row:1;align-self:end}
+  .hero .headline{grid-column:1;grid-row:1;align-self:end}
   .hero-copy{grid-column:1;grid-row:2;align-self:start}
   .duo{grid-column:2;grid-row:1 / span 2;align-self:center}
-  .hero h1{font-size:clamp(46px,7.4vw,104px);line-height:.94;letter-spacing:-.045em;font-weight:900;color:var(--navy)}
-  .hero h1 span{display:block}
+  .hero .headline{font-size:clamp(46px,7.4vw,104px);line-height:.94;letter-spacing:-.045em;font-weight:900;color:var(--navy)}
+  .hero .headline span{display:block}
   .lede{margin-top:26px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--body);max-width:42ch}
   .ask{margin-top:14px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--slate);max-width:42ch}
   .ask strong{color:var(--ink);font-weight:650}
@@ -80,7 +80,7 @@
   .duo figcaption{margin-top:12px;font-size:14px;color:var(--slate)}
   @media (max-width:860px){
     .hero{grid-template-columns:1fr;padding-top:26px}
-    .hero h1,.hero-copy,.duo{grid-column:1}
+    .hero .headline,.hero-copy,.duo{grid-column:1}
     .duo{grid-row:2;margin-top:24px;max-width:520px}
     .hero-copy{grid-row:3}
     .lede{margin-top:22px}
@@ -100,16 +100,17 @@
   .why .btn{margin-top:22px}
   .plan-sec{padding-bottom:clamp(20px,3vw,32px)}
   .plan{border:2px solid var(--navy);border-radius:12px;padding:clamp(22px,4vw,44px)}
-  .plan h2{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
+  .plan-title{font-size:clamp(24px,2.8vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15}
   .plan-lede{margin-top:12px;max-width:62ch;font-size:clamp(17px,1.5vw,19px);line-height:1.55}
   .plan video{display:block;margin-top:22px;width:100%;max-width:360px;border-radius:12px;background:#000}
+  video::cue{font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.35;color:#fff;background:rgba(14,35,64,.85)}
   .plan-top{padding-top:clamp(16px,3vw,32px);padding-bottom:0}
   @media (min-width:760px){.plan-head{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center}.plan-head .plan-score{margin-top:0}}
   .plan-score{margin-top:16px;font-weight:700;font-size:17px}
-  .plan .btn{margin-top:14px}
+  .plan .btn{margin-top:14px;white-space:normal}
   .plan .btn+.plan-lede{margin-top:22px}
   .plan-steps{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px}
-  .plan-steps h3{font-size:17px;font-weight:700}
+  .plan-steps .step-h{font-size:17px;font-weight:700;letter-spacing:0;line-height:1.55}
   .plan-steps p{margin-top:4px;line-height:1.55}
   .plan-check{margin-top:24px;padding-top:16px;border-top:1px solid rgba(0,0,0,.15);font-size:15px;line-height:1.5;max-width:70ch}
 
@@ -180,6 +181,7 @@
   @media (max-width:860px){.facts{grid-template-columns:1fr 1fr;gap:22px}}
   @media (max-width:520px){.close .cta .btn{flex:1 1 100%}}
 </style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -201,9 +203,9 @@
 <main id="main">
   <section class="plan-sec plan-top wrap">
     <div class="plan">
-      <h2>I already got to work: Softball Night at the Mavs</h2>
+      <h1 class="plan-title">I already got to work: Softball Night at the Mavs</h1>
       <div class="plan-head">
-      <video controls playsinline preload="metadata" poster="/mavericks-softball-night.jpg"><source src="/mavericks-softball-night.mp4" type="video/mp4"></video>
+      <video controls playsinline preload="metadata" poster="/mavericks-softball-night.jpg"><source src="/mavericks-softball-night.mp4" type="video/mp4"><track kind="captions" src="/mavericks-softball-night.vtt" srclang="en" label="English" default></video>
       <div class="plan-side">
       <p class="plan-score">1 club in: 12 teams. 9 clubs to go.</p>
       <a class="btn btn-gold" href="mailto:joviearia@gmail.com?subject=Softball%20Night%20at%20the%20Mavs">Email Jovie about Softball Night</a>
@@ -211,18 +213,18 @@
       </div>
       </div>
       <div class="plan-steps">
-        <div><h3>Who</h3><p>Select and travel softball clubs across Dallas-Fort Worth. A club travels as a unit: players, parents and siblings. One yes from a club president is a block of seats, not a pair. I have my first yes: BC Sports, a 12 team organization in Dallas. Two more presidents I know are my next calls. These are households that already spend on sports. At the national level a family can put $20,000 or more a year into travel softball.</p></div>
-        <div><h3>The night</h3><p>One weeknight game, sold as Softball Night. Each club gets block seating and one of your existing group experiences, like Postgame Free Throws or the Hype Tunnel. I would ask Jocelyn Alo, the NCAA career home run leader, whose camps I have worked, to be part of it. It also fits Girls Empowered by Mavericks, the program you already run for girls across North Texas.</p></div>
-        <div><h3>How I would sell it</h3><p>A call list of club directors and league presidents. A one page flyer coaches can text to parents. A deposit deadline. Then follow up until every block is paid.</p></div>
-        <div><h3>The goal</h3><p>Ten clubs and 500 tickets for one night. If a group seat averages $40, which is my assumption, that is $20,000 in one night before food, merchandise and the next sale. Every buyer&#x27;s contact goes to your team. These families are strong prospects for flex plans and premium seats.</p></div>
-        <div><h3>Why me</h3><p>I price, stock and sell $40,000 a year in camp merchandise, and I sell the add-ons at camp too: memorabilia and autographs. Softball parents buy as a team, through the coach, by a deadline. I know that sale.</p></div>
-        <div><h3>The ask</h3><p>Fifteen minutes to walk you through it and hear what I got wrong.</p></div>
+        <div><h2 class="step-h">Who</h2><p>Select and travel softball clubs across Dallas-Fort Worth. A club travels as a unit: players, parents and siblings. One yes from a club president is a block of seats, not a pair. I have my first yes: BC Fastpitch, a 12 team organization in Dallas. Two more presidents I know are my next calls. These are households that already spend on sports. At the national level a family can put $20,000 or more a year into travel softball.</p></div>
+        <div><h2 class="step-h">The night</h2><p>One weeknight game, sold as Softball Night. Each club gets block seating and one of your existing group experiences, like Postgame Free Throws or the Hype Tunnel. I would ask Jocelyn Alo, the NCAA career home run leader, whose camps I have worked, to be part of it. It also fits Girls Empowered by Mavericks, your program for girls ages 7 to 18, the same ages that fill a travel softball club.</p></div>
+        <div><h2 class="step-h">How I would sell it</h2><p>A call list of club directors and league presidents. A one page flyer coaches can text to parents. A deposit deadline. Then follow up until every block is paid.</p></div>
+        <div><h2 class="step-h">The goal</h2><p>Ten clubs and 500 tickets for one night. If a group seat averages $40, which is my assumption, that is $20,000 in one night before food, merchandise and the next sale. Every buyer&#x27;s contact goes to your team. These families are strong prospects for flex plans and premium seats.</p></div>
+        <div><h2 class="step-h">Why me</h2><p>I price, stock and sell $40,000 a year in camp merchandise, and I sell the add-ons at camp too: memorabilia and autographs. Softball parents buy as a team, through the coach, by a deadline. I know that sale.</p></div>
+        <div><h2 class="step-h">The ask</h2><p>Fifteen minutes to walk you through it and hear what I got wrong.</p></div>
       </div>
       <p class="plan-check">This is an outside view built on public numbers. With your data I would check which nights have group inventory, what a first time group buyer is worth, and which experiences sell best. Attendance figure: NBA attendance report through April 5, 2026.</p>
     </div>
   </section>
   <section class="hero wrap">
-    <h1><span>Game day</span> <span>is my</span> <span>home field.</span></h1>
+    <h2 class="headline"><span>Game day</span> <span>is my</span> <span>home field.</span></h2>
     <div class="hero-copy">
       <p class="lede">I'm Jovie, a Sport Management major and catcher at Bloomsburg. I've spent three years running registration and merchandise at sell-out national softball camps, and last summer I worked game days for the Lehigh Valley IronPigs.</p>
       <p class="ask"><strong>I'm looking for a summer 2027 front office internship</strong> in game day operations, fan experience, marketing, or partnerships. Any sport, any city.</p>
@@ -352,9 +354,9 @@
     <p class="intro">Athletes who have headlined the camps and events I staff.</p>
     <ul class="roster">
       <li><b>Jocelyn Alo</b><span>NCAA career home run leader</span></li>
-      <li><b>Jordy Bahl</b><span>Two-time NFCA National Player of the Year</span></li>
       <li><b>Jayda Coleman</b><span>Four-time national champion, Oklahoma</span></li>
       <li><b>Megan Faraimo</b><span>Three-time All-American and national champion, UCLA</span></li>
+      <li><b>Jordy Frahm (Bahl)</b><span>2026 USA Softball Collegiate Player of the Year</span></li>
       <li><b>Kinzie Hansen</b><span>Four-time national champion catcher, Oklahoma</span></li>
       <li><b>Jen Schroeder</b><span>Former UCLA catcher, founder of Jen Schro Catching</span></li>
     </ul>
@@ -414,5 +416,24 @@
     <small>Jovie Valenzuela, number 34. Poconos, Pennsylvania.</small>
   </div>
 </footer>
+<script>
+(function(){
+  function t(n,d){try{window.va('event',d?{name:n,data:d}:{name:n})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0){var l=(a.textContent||'').replace(/\s+/g,' ').trim();t('Email click',{label:l.indexOf('@')>-1?'Email address button':l.slice(0,60)})}
+    else if(h.indexOf('/resume.pdf')===0)t('Resume download');
+    else if(h==='/resume')t('Resume opened');
+    else if(h.indexOf('linkedin.com')>-1)t('LinkedIn click');
+    else if(a.hasAttribute('data-signup')||a.hasAttribute('data-signup-main'))t('Sign up click');
+  });
+  [].forEach.call(document.querySelectorAll('video'),function(v){
+    var s=v.querySelector('source'),id=((s&&s.getAttribute('src'))||'video').replace(/^\//,'').replace(/\.mp4$/,''),on=false;
+    v.addEventListener('play',function(){if(!on){on=true;t('Video play',{video:id})}});
+    v.addEventListener('ended',function(){t('Video finished',{video:id})});
+  });
+})();
+</script>
 </body>
 </html>

@@ -58,6 +58,50 @@ def fill(template: str, values: dict) -> str:
     return template
 
 
+# Vercel Web Analytics. The first tag queues events until the script loads.
+ANALYTICS = (
+    "<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>\n"
+    '<script defer src="/_vercel/insights/script.js"></script>'
+)
+# Custom events, so the dashboard shows what visitors did and not only that
+# they came: email taps, resume downloads, LinkedIn taps, sign up taps, and
+# video plays. No personal data is sent.
+TRACKING = """<script>
+(function(){
+  function t(n,d){try{window.va('event',d?{name:n,data:d}:{name:n})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0){var l=(a.textContent||'').replace(/\\s+/g,' ').trim();t('Email click',{label:l.indexOf('@')>-1?'Email address button':l.slice(0,60)})}
+    else if(h.indexOf('/resume.pdf')===0)t('Resume download');
+    else if(h==='/resume')t('Resume opened');
+    else if(h.indexOf('linkedin.com')>-1)t('LinkedIn click');
+    else if(a.hasAttribute('data-signup')||a.hasAttribute('data-signup-main'))t('Sign up click');
+  });
+  [].forEach.call(document.querySelectorAll('video'),function(v){
+    var s=v.querySelector('source'),id=((s&&s.getAttribute('src'))||'video').replace(/^\\//,'').replace(/\\.mp4$/,''),on=false;
+    v.addEventListener('play',function(){if(!on){on=true;t('Video play',{video:id})}});
+    v.addEventListener('ended',function(){t('Video finished',{video:id})});
+  });
+})();
+</script>"""
+
+
+def stamp(path: pathlib.Path, marker: str, content: str) -> None:
+    """Replace what sits between <!-- marker:start --> and <!-- marker:end -->.
+
+    live.html and 404.html are written by hand, not built from a template.
+    This keeps their analytics tags identical to the built pages.
+    """
+    text = path.read_text()
+    start, end = f"<!-- {marker}:start -->", f"<!-- {marker}:end -->"
+    if start not in text or end not in text:
+        raise SystemExit(f"{path.name}: missing {start} / {end}")
+    head, rest = text.split(start, 1)
+    _, tail = rest.split(end, 1)
+    path.write_text(f"{head}{start}\n{content}\n{end}{tail}")
+
+
 OG_DEFAULTS = {
     "OG_TITLE": "Jovie Valenzuela: Game day is my home field.",
     "OG_DESC": "Sport Management major and Division II catcher. Three years running sell-out national softball camps, plus game days with the Lehigh Valley IronPigs. Seeking a summer 2027 front office internship.",
@@ -79,6 +123,9 @@ def build_site() -> list:
                 "TOP_BLOCK": "",
                 "WHY_BLOCK": "",
                 "MAIL_SUBJECT": urllib.parse.quote("Summer 2027 internship"),
+                "HERO_TAG": "h1",
+                "ANALYTICS": ANALYTICS,
+                "TRACKING": TRACKING,
                 **OG_DEFAULTS,
             },
         )
@@ -95,7 +142,8 @@ def build_site() -> list:
             "  </section>\n"
         )
         top = ""
-        og = dict(OG_DEFAULTS)
+        # A link sent to a team should unfurl with that team's name on it.
+        og = dict(OG_DEFAULTS, OG_TITLE=f'Jovie Valenzuela for the {html.escape(team["team"])}')
         plan = team.get("plan")
         if plan:
             share = plan.get("share")
@@ -108,12 +156,15 @@ def build_site() -> list:
                 }
             video = ""
             if plan.get("video"):
+                track = ""
+                if plan.get("captions"):
+                    track = f'<track kind="captions" src="/{html.escape(plan["captions"])}" srclang="en" label="English" default>'
                 video = (
                     f'      <video controls playsinline preload="metadata" poster="/{html.escape(plan["poster"])}">'
-                    f'<source src="/{html.escape(plan["video"])}" type="video/mp4"></video>\n'
+                    f'<source src="/{html.escape(plan["video"])}" type="video/mp4">{track}</video>\n'
                 )
             steps = "".join(
-                f"        <div><h3>{html.escape(h)}</h3><p>{html.escape(p)}</p></div>\n"
+                f'        <div><h2 class="step-h">{html.escape(h)}</h2><p>{html.escape(p)}</p></div>\n'
                 for h, p in plan["steps"]
             )
             cta = ""
@@ -126,7 +177,7 @@ def build_site() -> list:
             top = (
                 '  <section class="plan-sec plan-top wrap">\n'
                 '    <div class="plan">\n'
-                f'      <h2>{html.escape(plan["title"])}</h2>\n'
+                f'      <h1 class="plan-title">{html.escape(plan["title"])}</h1>\n'
                 '      <div class="plan-head">\n'
                 f"{video}"
                 '      <div class="plan-side">\n'
@@ -150,6 +201,10 @@ def build_site() -> list:
                     "TOP_BLOCK": top,
                     "WHY_BLOCK": why,
                     "MAIL_SUBJECT": subject,
+                    # One h1 per page: on a plan page the plan title is the heading.
+                    "HERO_TAG": "h2" if plan else "h1",
+                    "ANALYTICS": ANALYTICS,
+                    "TRACKING": TRACKING,
                     **og,
                 },
             )
@@ -174,7 +229,7 @@ def qr_svg(url: str) -> str:
     )
 
 
-def resume_html(fonts: str, phone: str, location: str) -> str:
+def resume_html(fonts: str, phone: str, location: str, web: bool = False) -> str:
     template = (TOOLS / "resume.template.html").read_text()
     phone_li = f"        <li>{html.escape(phone)}</li>\n" if phone else ""
     return fill(
@@ -184,6 +239,8 @@ def resume_html(fonts: str, phone: str, location: str) -> str:
             "PHONE_LI": phone_li,
             "LOCATION": html.escape(location),
             "QR": qr_svg(SITE),
+            "ANALYTICS": ANALYTICS if web else "",
+            "TRACKING": TRACKING if web else "",
         },
     )
 
@@ -191,7 +248,6 @@ def resume_html(fonts: str, phone: str, location: str) -> str:
 def print_pdf(page: str, out: pathlib.Path) -> None:
     from pypdf import PdfReader, PdfWriter
 
-    page = page.replace('<script defer src="/_vercel/insights/script.js"></script>', "")
     source = TOOLS / ".print.html"
     raw = TOOLS / ".print.pdf"
     source.write_text(page)
@@ -251,7 +307,7 @@ def main() -> None:
     slugs = build_site()
     print("pages: index, " + ", ".join(slugs))
 
-    (ROOT / "resume.html").write_text(resume_html(WEB_FONTS, "", args.public_location))
+    (ROOT / "resume.html").write_text(resume_html(WEB_FONTS, "", args.public_location, web=True))
     print("resume.html")
 
     if args.pdf:
@@ -263,6 +319,11 @@ def main() -> None:
                 pathlib.Path(args.send_out),
             )
             print(args.send_out)
+
+    for name in ("live.html", "404.html"):
+        stamp(ROOT / name, "analytics", ANALYTICS)
+        stamp(ROOT / name, "tracking", TRACKING)
+    print("live.html and 404.html analytics tags")
 
     build_sitemap()
     print("sitemap.xml")

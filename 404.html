@@ -19,6 +19,10 @@
   a.gold{background:#F5B82E;border-color:#F5B82E;color:#0E2340}
   a:focus-visible{outline:3px solid #F5B82E;outline-offset:3px}
 </style>
+<!-- analytics:start -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- analytics:end -->
 </head>
 <body>
 <main>
@@ -29,5 +33,26 @@
     <a href="/resume">View resume</a>
   </div>
 </main>
+<!-- tracking:start -->
+<script>
+(function(){
+  function t(n,d){try{window.va('event',d?{name:n,data:d}:{name:n})}catch(e){}}
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('mailto:')===0){var l=(a.textContent||'').replace(/\s+/g,' ').trim();t('Email click',{label:l.indexOf('@')>-1?'Email address button':l.slice(0,60)})}
+    else if(h.indexOf('/resume.pdf')===0)t('Resume download');
+    else if(h==='/resume')t('Resume opened');
+    else if(h.indexOf('linkedin.com')>-1)t('LinkedIn click');
+    else if(a.hasAttribute('data-signup')||a.hasAttribute('data-signup-main'))t('Sign up click');
+  });
+  [].forEach.call(document.querySelectorAll('video'),function(v){
+    var s=v.querySelector('source'),id=((s&&s.getAttribute('src'))||'video').replace(/^\//,'').replace(/\.mp4$/,''),on=false;
+    v.addEventListener('play',function(){if(!on){on=true;t('Video play',{video:id})}});
+    v.addEventListener('ended',function(){t('Video finished',{video:id})});
+  });
+})();
+</script>
+<!-- tracking:end -->
 </body>
 </html>
